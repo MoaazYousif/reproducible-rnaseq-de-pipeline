@@ -1,0 +1,6 @@
+# Python-only dependencies (validation/QC layer + tests).
+# For the full pipeline including DESeq2 and FASTQ tools, use environment.yml.
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+pytest>=7.4
