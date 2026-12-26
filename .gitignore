@@ -1,0 +1,27 @@
+# Generated outputs (examples/ holds the curated synthetic-example outputs)
+results/
+.snakemake/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# R
+.Rhistory
+.RData
+
+# Sequencing data must never be committed
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.sam
+*.cram
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
