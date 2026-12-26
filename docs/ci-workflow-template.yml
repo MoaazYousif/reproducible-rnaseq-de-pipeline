@@ -1,0 +1,29 @@
+# CI workflow template.
+# To activate: rename/move this file to .github/workflows/ci.yml in the GitHub web UI.
+# (The Muse GitHub App lacks workflows permission, so it cannot create that path directly.)
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest tests/ -q
+      - name: Smoke-test the synthetic example (QC + report)
+        run: make example PYTHON=python
