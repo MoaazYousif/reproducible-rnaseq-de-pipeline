@@ -1,0 +1,9 @@
+sample_id,condition,batch
+CTRL1,control,batch1
+CTRL2,control,batch1
+CTRL3,control,batch2
+CTRL4,control,batch2
+CASE1,case,batch1
+CASE2,case,batch1
+CASE3,case,batch2
+CASE4,case,batch2
