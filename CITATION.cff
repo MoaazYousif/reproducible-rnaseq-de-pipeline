@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, please cite it as below and cite DESeq2."
+title: "reproducible-rnaseq-de-pipeline: a reproducible RNA-seq differential-expression pipeline"
+type: software
+authors:
+  - family-names: "Saadaldin"
+    given-names: "Moaaz M."
+    orcid: "https://orcid.org/0000-0002-0491-661X"
+version: "0.1.0"
+date-released: "2026-12-26"
+license: MIT
+abstract: >-
+  A Snakemake workflow for bulk RNA-seq differential expression:
+  strict Python input validation and QC, DESeq2 analysis in R with a
+  configurable design formula, and a Markdown report. Optional FASTQ
+  QC/trimming rules (FastQC, fastp, MultiQC).
+keywords:
+  - RNA-seq
+  - differential expression
+  - DESeq2
+  - Snakemake
+  - reproducibility
