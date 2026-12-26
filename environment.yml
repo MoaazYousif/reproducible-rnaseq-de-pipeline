@@ -1,0 +1,19 @@
+name: rnaseq-de
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.11
+  - snakemake-minimal>=8
+  - pandas
+  - numpy
+  - matplotlib
+  - pytest
+  - r-base>=4.3
+  - bioconductor-deseq2
+  - bioconductor-apeglm
+  # Mode B (FASTQ QC) only; harmless to install for Mode A:
+  - fastqc
+  - fastp
+  - multiqc
