@@ -1,0 +1,27 @@
+{
+  "counts_file": "example_counts.csv",
+  "metadata_file": "example_metadata.csv",
+  "n_genes": 200,
+  "n_samples": 8,
+  "group_column": "condition",
+  "group_sizes": {
+    "control": 4,
+    "case": 4
+  },
+  "library_size_min": 22151,
+  "library_size_max": 33146,
+  "low_count_filter": {
+    "genes_total": 200,
+    "genes_kept": 187,
+    "genes_removed_low_count": 13,
+    "min_count": 10,
+    "min_samples": 3
+  },
+  "checks_passed": [
+    "gene IDs unique and present",
+    "counts are non-negative integers (raw counts, not TPM/FPKM)",
+    "metadata sample IDs unique, group column complete",
+    "count-matrix samples match metadata samples exactly",
+    "every group has >= 2 replicates"
+  ]
+}
