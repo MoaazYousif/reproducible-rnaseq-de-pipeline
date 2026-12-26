@@ -1,0 +1,38 @@
+# Configuration for the reproducible RNA-seq DE pipeline.
+# Edit this file (not the Snakefile) to point at your own data.
+
+# Entry mode:
+#   counts -> start from a raw count matrix + metadata (Mode A)
+#   fastq  -> additionally run FASTQ QC (FastQC/fastp/MultiQC) first (Mode B).
+#             Mode B requires fastqc, fastp and multiqc on PATH (they are
+#             included in environment.yml). It performs QC/trimming only;
+#             alignment/quantification to produce counts is out of scope
+#             (see README "Scope and limitations").
+mode: counts
+
+counts: data/example_counts.csv
+metadata: data/example_metadata.csv
+outdir: results
+
+# Metadata columns
+sample_column: sample_id
+group_column: condition
+
+# Low-count pre-filter used for the QC view (DESeq2 still receives the
+# full validated matrix and applies independent filtering itself).
+min_count: 10
+min_samples: 3
+min_replicates: 2
+
+# DESeq2 settings. Put the variable of interest LAST in the design and
+# include known batch covariates before it, e.g. "~ batch + condition".
+# Do not include a covariate that is perfectly confounded with condition.
+design: "~ batch + condition"
+contrast: "condition,case,control"   # variable,numerator,denominator
+alpha: 0.05                           # FDR level for independent filtering
+
+# Mode B only: sample sheet with columns sample_id,fastq_r1,fastq_r2
+# (fastq_r2 may be left empty for single-end data). Paths are relative
+# to the project root. Example sheet: config/fastq_samples.example.tsv
+fastq_samples: config/fastq_samples.example.tsv
+threads: 4
